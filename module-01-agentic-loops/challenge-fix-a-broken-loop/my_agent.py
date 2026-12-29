@@ -114,11 +114,11 @@ def get_reply_text(response):
 def run_agent(user_message):
     client = anthropic.Anthropic()
     messages = [{"role": "user", "content": user_message}]
-    calls = 0
+    turn = 0
 
     while True:
-        calls += 1
-        if calls > LAB_GUARD_MAX_CALLS:
+        turn += 1
+        if turn > LAB_GUARD_MAX_CALLS:
             sys.exit("LAB GUARD tripped: too many API calls. Something is wrong.")
 
         response = client.messages.create(
@@ -128,42 +128,41 @@ def run_agent(user_message):
             tools=TOOLS,
             messages=messages,
         )
+        print(f"\n--- Turn {turn} | stop_reason: {response.stop_reason} ---")
 
-
+        # Fix 2, part one: the assistant turn enters history exactly as
+        # Claude produced it, thinking blocks and tool_use blocks included.
+        messages.append({"role": "assistant", "content": response.content})
 
         reply_text = get_reply_text(response)
         if reply_text != "":
-            print(f"Claude - My Agent: {reply_text}")
+            print(f"My Claude Agent: {reply_text}")
 
-        # BUG: the loop decides Claude is finished by scanning the reply
-        # text for a keyword. A turn can contain reassuring text AND a
-        # pending tool call at the same time. When it does, this exits
-        # before the tool ever runs.
-        if "resolved" in reply_text.lower():
-            print("\nAgent says the case is resolved. Exiting.")
-            return reply_text
+        if response.stop_reason == "tool_use":
+            print("Agent requested tool use: " + reply_text)
+            tool_results =[]
+            for block in response.content:
+                if(block.type == "thinking"):
+                    print("[thinking]")
+                elif(block.type == "tool_use"):
+                    print(f"Tool call: {block.name} with input {json.dumps(block.input)}")
+                    result = run_tool(block.name, block.input)
+                    print(f"Tool result: {json.dumps(result)}")
+                    tool_result = {
+                        "type": "tool_result",
+                        "tool_use_id": block.id,
+                        "content": json.dumps(result),
+                    }
+                    tool_results.append(tool_result)
+            messages.append({"role":"user","content":tool_results})
+            continue
+        
+        if response.stop_reason == "end_turn":
+            final_text = get_reply_text(response)
+            print(f"My Claude Agent: {final_text}")
+            return final_text
 
-        # BUG: only the text of Claude's reply goes into history. The
-        # tool_use blocks are thrown away, and tool output goes back as a
-        # plain chat message instead of tool_result blocks tied to a
-        # tool_use_id. Claude can't see what it called or what came back.
-        if reply_text == "":
-            messages.append({"role": "assistant", "content": "(working)"})
-        else:
-            messages.append({"role": "assistant", "content": reply_text})
-
-        tool_notes = []
-        for block in response.content:
-            if block.type == "tool_use":
-                print(f"Tool call: {block.name} with input {json.dumps(block.input)}")
-                result = run_tool(block.name, block.input)
-                print(f"Tool result: {json.dumps(result)}")
-                tool_notes.append(f"Tool output from {block.name}: {json.dumps(result)}")
-
-        if len(tool_notes) > 0:
-            messages.append({"role": "user", "content": "\n".join(tool_notes)})
-        else:
-            messages.append({"role": "user", "content": "Please continue."})
+        raise RuntimeError(f"Unhandled stop_reason: {response.stop_reason}")
 
 
 # This block runs when you execute the file directly: python broken_agent.py
