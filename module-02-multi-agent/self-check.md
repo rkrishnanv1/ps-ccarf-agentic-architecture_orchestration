@@ -33,7 +33,7 @@ and none reported an error. What is the most likely root cause?
 
 - A. The synthesis subagent needs instructions to identify coverage gaps in the findings it receives from others
 - B. The search subagents' queries were not broad enough and should be expanded to cover more comparison areas
-- C. The coordinator's task decomposition was too narrow, so whole areas of the question were never assigned
+# - C. The coordinator's task decomposition was too narrow, so whole areas of the question were never assigned
 - D. The subagents' context windows filled during analysis, so their later findings were dropped from the output
 
 ## Question 2
@@ -45,7 +45,7 @@ coordinator's follow-up prompt reads: "Add these new findings about onboarding
 to the report you wrote earlier." Nothing else was included. What explains
 the loss?
 
-- A. The second call is a fresh instance with no memory of the first, so the earlier report belongs in the prompt
+# - A. The second call is a fresh instance with no memory of the first, so the earlier report belongs in the prompt
 - B. The subagent's context window was exceeded when the new findings were appended to its existing history from the first call
 - C. The coordinator needs to pass a session identifier so the subagent can reload its prior conversation on call
 - D. Subagent memory has to be enabled by setting the memory field in the AgentDefinition before the second call
@@ -63,7 +63,7 @@ strongest argument against this change?
 - A. Subagents are technically incapable of invoking other subagents, so the proposed change cannot be implemented
 - B. Direct calls between subagents would exceed the concurrent subagent limit and fail as soon as they are made
 - C. The analysis subagent's tool restrictions prevent it from returning search results in a format synthesis accepts
-- D. Routing every call through the coordinator preserves observability, consistent error handling, and controlled flow
+# - D. Routing every call through the coordinator preserves observability, consistent error handling, and controlled flow
 
 ## Question 4
 
@@ -74,7 +74,7 @@ is vendor X's base price" take 40 seconds and cost four subagent invocations,
 and they are 70 percent of traffic. What change best addresses this?
 
 - A. Cache the results of previous lookups so any repeated question can skip the full pipeline entirely
-- B. Have the coordinator assess each request's complexity and invoke only the subagents that request needs
+# - B. Have the coordinator assess each request's complexity and invoke only the subagents that request needs
 - C. Merge the four subagents into one general-purpose agent that handles every request type on its own
 - D. Run the four subagents in parallel so the pipeline finishes in the time of the slowest single stage
 

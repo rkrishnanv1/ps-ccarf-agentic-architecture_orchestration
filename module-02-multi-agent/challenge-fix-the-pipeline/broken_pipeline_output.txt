@@ -1,0 +1,66 @@
+@rkrishnanv1 ➜ /workspaces/ps-ccarf-agentic-architecture_orchestration/module-02-multi-agent/challenge-fix-the-pipeline (main) $ python broken_pipeline.py 
+Research question: What is the impact of AI on creative industries?
+
+Delegation log:
+  -> coordinator spawned: source-finder
+  -> coordinator spawned: source-finder
+  -> coordinator spawned: source-finder
+  -> coordinator spawned: source-finder
+  -> coordinator spawned: document-analyst
+  -> coordinator spawned: document-analyst
+  -> coordinator spawned: document-analyst
+  -> coordinator spawned: document-analyst
+  -> coordinator spawned: report-writer
+
+Subagents spawned: 9
+
+============================================================
+**Review check:** The original question spans the full creative-industries space. Source-finders confirmed the corpus contains exactly 8 documents across 4 distinct segments (visual art, music, writing/publishing, film/VFX), each segment got its own dedicated source-finder + document-analyst call with no file overlap, and the report below addresses all four with attributed claims. Coverage: 4/4 — no gaps to fill.
+
+---
+
+# The Impact of AI on Creative Industries
+
+Across visual art, music, writing, and film/VFX, the evidence points to a consistent pattern rather than uniform disruption: AI tools have absorbed commodity, formulaic, and routine production work, while specialized, judgment-intensive, and access-dependent work has held its value or grown in demand. Institutions and contracts are responding — with disclosure policies, licensing carve-outs, warranty clauses, and consent requirements — but these responses are new, inconsistent, and often poorly enforced.
+
+## Visual Art (Illustrators & Galleries)
+
+Generative image tools have absorbed most low-margin illustration work, including spot illustrations, background plates, and first-round concept boards (Studio Practice Review, 2026-02-11). A survey of 412 working illustrators found that 61% had lost at least one recurring client to in-house generative tooling since 2024 (Studio Practice Review, 2026-02-11). Yet the picture is not purely one of decline: 44% of surveyed illustrators raised rates for retained work, as clients increasingly seek them out specifically for tasks AI handles poorly (Studio Practice Review, 2026-02-11). Studios describe this as a "barbell effect," where routine production work dries up even as demand grows for senior art direction focused on judging AI output quality (Studio Practice Review, 2026-02-11).
+
+On the institutional side, galleries have not converged on a standard for disclosing generative AI use in exhibited works (Contemporary Curation Quarterly, 2026-04-02). A review of 30 major galleries found 11 require disclosure, 6 prohibit generative work outright, and 13 have no written policy at all (Contemporary Curation Quarterly, 2026-04-02). Curators remain split: some see AI use as part of a work's provenance that should be disclosed, while others argue that singling out generative tools is inconsistent with how other digital tools are treated (Contemporary Curation Quarterly, 2026-04-02).
+
+## Music (Session Musicians & Catalog Licensing)
+
+Three of the largest ad-music houses reported declines above 30% in booked session hours for string and horn players between 2024 and 2026 (The Session Report, 2026-01-28). Producers attribute this to generative and sample-library AI tools that now produce usable beds for temp tracks and, increasingly, for final delivery (The Session Report, 2026-01-28). Session players dispute the scale of the impact, arguing the tools fail on anything requiring interpretation and that losses are concentrated in the most formulaic categories (The Session Report, 2026-01-28). In response, the American Federation of Musicians has opened negotiations over synthetic performance credits in advertising contracts (The Session Report, 2026-01-28).
+
+On the licensing side, several large catalog owners have begun carving "AI training rights" out of standard licensing agreements, selling them separately under deal structures ranging from flat annual fees to per-track payments (Rights and Royalties Digest, 2026-05-19). Publishers argue this split protects songwriters from having their work swept into general digital rights clauses; critics counter that artists often don't control their own catalogs and may see little of the new revenue, which instead flows to catalog and publisher owners (Rights and Royalties Digest, 2026-05-19).
+
+## Writing & Publishing (Freelance Market & Contracts)
+
+Freelance commercial writing rates have split sharply: commodity and SEO-style work — product descriptions, filler, templated copy — has fallen over 50% in some marketplaces since 2024, while reported, interview-based, and technically specialized writing has held steady or risen (The Freelance Ledger, 2026-03-14). Editors say the deciding factor for whether a category is devalued is whether it requires access to something a tool cannot reach, such as a human source, a lab, or a product team (The Freelance Ledger, 2026-03-14).
+
+In book publishing, most major trade publishers now include a contract clause requiring authors to warrant that a manuscript is "substantially human-written" (Publishing Desk, 2026-04-30). These clauses vary widely: some permit AI-assisted research or outlining, while others prohibit any AI use (Publishing Desk, 2026-04-30). Literary agents say this ambiguity is itself a problem, since authors can't tell whether tools like grammar checkers or research assistants fall inside the prohibition, and no publisher contacted would define a clear threshold (Publishing Desk, 2026-04-30).
+
+## Film & VFX (Production Pipelines & Performer Likeness)
+
+VFX vendors have reorganized crews around correcting and cleaning up generative AI output rather than producing shots from scratch, and new job roles have been created whose sole function is detecting artifacts in AI-generated plates (Frame and Pipeline, 2026-02-25). Headcount reductions have been less severe than predicted in 2024; instead, staff composition has shifted toward fewer junior compositors and more mid-level artists performing quality judgment (Frame and Pipeline, 2026-02-25).
+
+On performer rights, digital likeness clauses now appear in the large majority of scripted TV contracts reviewed, up from a minority two years ago (Screen Labor Weekly, 2026-05-06). These terms typically require separate consent and separate compensation for synthetic performances generated from a performer's scanned likeness (Screen Labor Weekly, 2026-05-06). However, enforcement remains weak: performers' representatives have limited ability to audit whether a scan was actually used, and no standard audit right has emerged (Screen Labor Weekly, 2026-05-06).
+
+## Synthesis and Conclusion
+
+Across all four segments, a consistent bifurcation emerges: commodity and formulaic work is being displaced or devalued, while specialized, judgment-intensive, or access-dependent work holds value or gains ground. Illustrators retaining clients can raise rates for the work AI cannot replicate; session musicians see losses concentrated in formulaic categories while interpretive work is defended; freelance writers lose income on templated copy but hold or gain ground on reported and specialized work; and VFX houses are shifting staff toward quality judgment rather than eliminating headcount outright. This produces a "barbell effect" named explicitly in visual art but visible in parallel form across music, writing, and film.
+
+A second cross-cutting pattern is that institutional and contractual responses are emerging but lag behind enforcement. Galleries have no consensus on disclosure; publishers have adopted "substantially human-written" warranties without a defined threshold; catalog owners have created new AI-training-rights licensing lines whose benefits may not reach artists; and digital likeness consent clauses in TV contracts lack any standard audit mechanism. In each case, the industry has moved faster to create new categories of rights or disclosure than to build the infrastructure needed to verify or enforce them.
+
+**Coverage note:** All four segments present in the source corpus — visual art, music, writing/publishing, and film/VFX — are addressed above. No other creative-industry segments (e.g., gaming, standalone advertising, architecture) exist in the source material.
+
+Coverage check
+------------------------------
+  COVERED  visual arts
+  COVERED  music
+  COVERED  writing
+  COVERED  film production
+------------------------------
+4 of 4 segments covered
+Complete coverage. The pipeline answered the whole question.

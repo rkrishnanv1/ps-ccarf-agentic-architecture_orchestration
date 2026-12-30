@@ -36,7 +36,7 @@ pastes each tool's output back into the conversation as a plain chat message.
 Token spend per receipt has tripled. What fixes the repeated calls?
 
 - A. Move each tool's output into the system prompt so the model can see it on every remaining turn
-- B. Append the assistant message exactly as returned, then answer it with tool_result blocks matched by tool_use_id
+# - B. Append the assistant message exactly as returned, then answer it with tool_result blocks matched by tool_use_id
 - C. Add a system prompt rule telling the model never to repeat a tool call it has already completed
 - D. Set tool_choice to "any" so the model must select a different tool on each successive loop iteration
 
@@ -48,7 +48,7 @@ decision-making as the exam defines it?
 - A. Code matches the request against regex patterns, runs the mapped tool chain, and Claude drafts the reply
 - B. Claude is called once per stage of a fixed pipeline, first to extract, then to classify, then to draft
 - C. A configuration file lists the tool order for each request type, and Claude fills in each tool's arguments
-- D. After each tool result is appended, Claude reads the conversation and emits the next tool_use block itself
+# - D. After each tool result is appended, Claude reads the conversation and emits the next tool_use block itself
 
 ## Question 3
 
@@ -59,7 +59,7 @@ half-finished on eleven nights, and nothing in the logs marked any of them as
 a failure. The on-call engineer only noticed because a downstream report was
 missing sections. How should the loop be restructured?
 
-- A. Loop on stop_reason, with a MAX_TURNS tripwire that raises so overruns surface as failures instead of output
+# - A. Loop on stop_reason, with a MAX_TURNS tripwire that raises so overruns surface as failures instead of output
 - B. Raise the range to 20 iterations so complex jobs have enough room to finish before the loop ends
 - C. Instruct the model to write INCOMPLETE in its reply when work remains, then check the reply for that string
 - D. Lower max_tokens so each turn costs less and more iterations fit inside the same overall token budget
@@ -74,7 +74,7 @@ makes three API calls and uses tools. How should the system be characterized?
 
 - A. Model-driven, because Claude is called multiple times and its classification determines which tools run
 - B. Pre-configured, because it uses a lookup table instead of reading stop_reason to decide when to terminate
-- C. Pre-configured, because the tool sequence is fixed at design time and Claude never chooses the next action
+# - C. Pre-configured, because the tool sequence is fixed at design time and Claude never chooses the next action
 - D. Model-driven, because tool results are returned to Claude before the final reply is written and sent
 
 ---

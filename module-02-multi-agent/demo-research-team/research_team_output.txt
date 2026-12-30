@@ -1,0 +1,49 @@
+@rkrishnanv1 ➜ /workspaces/ps-ccarf-agentic-architecture_orchestration/module-02-multi-agent/demo-research-team (main) $ python research_team.py 
+Research question: What is the impact of AI on creative industries?
+
+Delegation log:
+  -> coordinator spawned: source-finder
+  -> coordinator spawned: source-finder
+  -> coordinator spawned: source-finder
+  -> coordinator spawned: source-finder
+  -> coordinator spawned: source-finder
+  -> coordinator spawned: document-analyst
+  -> coordinator spawned: document-analyst
+  -> coordinator spawned: document-analyst
+  -> coordinator spawned: document-analyst
+  -> coordinator spawned: report-writer
+
+============================================================
+# The Impact of AI on Creative Industries: A Research Report
+
+## Executive Summary
+
+AI's impact on creative industries, based on the available source corpus, follows a consistent pattern across visual arts, music, writing, and film/TV: commodity-level, formulaic creative work is being absorbed or devalued by generative tools, while specialized, judgment-intensive, and access-dependent work holds its value or appreciates (Studio Practice Review, 2026-02-11; The Freelance Ledger, 2026-03-14; Frame and Pipeline, 2026-02-25). This produces a "barbell effect" in labor markets — a hollowing of entry-level/routine roles alongside rising demand for senior oversight, curation, and verification (Studio Practice Review, 2026-02-11; Frame and Pipeline, 2026-02-25). Every sector is responding with new contractual and policy mechanisms — disclosure requirements, training-rights licensing, human-authorship warranties, likeness-consent clauses — but none have reached consensus, and disputes over who captures the financial benefit (labor vs. capital, songwriter vs. publisher, author vs. platform) recur throughout.
+
+## Visual Arts
+
+Generative image tools have absorbed low-margin commercial illustration work — spot illustrations, background plates, first-round concept boards (Studio Practice Review, 2026-02-11). A survey of 412 illustrators found 61% had lost a recurring client to in-house generative tooling since 2024; 44% raised rates on retained work, repositioning for tasks AI handles poorly (Studio Practice Review, 2026-02-11). Studios describe a "barbell effect": routine production work dries up while senior art-direction demand rises (Studio Practice Review, 2026-02-11). Galleries remain split — of 30 reviewed, 11 require AI disclosure, 6 prohibit generative work, 13 have no policy — with disclosure proponents citing provenance and opponents calling it an inconsistent singling-out of one technique (Contemporary Curation Quarterly, 2026-04-02).
+
+## Music
+
+Session string/horn booking for ad music fell over 30% at three major houses (2024–2026), attributed to generative/sample-library tools now producing usable beds for temp tracks and, increasingly, final delivery (The Session Report, 2026-01-28). Session players dispute the scale, arguing losses concentrate in formulaic categories; the American Federation of Musicians has opened negotiations over synthetic-performance credits (The Session Report, 2026-01-28). Catalog owners are carving "training rights" out of standard licenses and selling them separately, with deal structures ranging from flat fees to per-track payments; critics say artists rarely control their catalogs and may see little of this new revenue (Rights and Royalties Digest, 2026-05-19).
+
+## Writing / Publishing
+
+Freelance rates have split sharply: commodity work (product descriptions, SEO filler, templated copy) has fallen over 50% in some marketplaces since 2024, while reported/interview-based/specialized writing holds or rises — editors say the deciding factor is access to something a tool can't reach (a source, a lab, a product team) (The Freelance Ledger, 2026-03-14). Most trade publishers now require authors to warrant manuscripts are "substantially human-written," but clauses vary widely and remain so ambiguous that agents say authors can't tell if a grammar tool violates the warranty — and publishers won't define a threshold (Publishing Desk, 2026-04-30).
+
+## Film / Television
+
+VFX vendors have reorganized crews around correcting generative output rather than building shots from scratch; two mid-size houses created roles solely to detect artifacts in generated plates (Frame and Pipeline, 2026-02-25). Headcount hasn't fallen as sharply as 2024 predictions suggested — instead, the mix shifted toward fewer junior compositors and more mid-level judgment-based roles (Frame and Pipeline, 2026-02-25). Digital likeness clauses are now standard in most scripted TV contracts (up from a minority two years ago), requiring separate consent/compensation for synthetic performances — but enforcement is a major gap, with no standard audit right yet established (Screen Labor Weekly, 2026-05-06).
+
+## Cross-Cutting Themes
+
+- **Labor restructuring, not elimination**: every sector shows reallocation rather than wholesale replacement — commodity/formulaic work contracts while judgment- and access-dependent work is preserved or grows.
+- **The "barbell" pattern** recurs explicitly in visual arts and structurally in VFX crew composition and freelance writing rate splits — the middle of the market is being squeezed.
+- **Contractual responses are proliferating but unconsolidated**: gallery disclosure policies, music training-rights licensing, publishing authorship warranties, and performer likeness clauses are all recent, inconsistent, and in most cases weakly enforced.
+- **Recurring dispute over who captures the benefit**: publishers vs. songwriters in music licensing, and implicitly, individual freelancers/illustrators bearing the adjustment burden elsewhere.
+
+## Coverage Gaps
+
+This corpus (8 trade-press documents) does not include dedicated sources on: game design/animation studios, journalism specifically (vs. general freelance writing), graphic design/photography/stock imagery, music streaming royalties or AI-generated music as a direct-to-listener product, or screenwriting/storyboarding and streaming economics in film. Conclusions in those areas would go beyond what these sources support.
+@rkrishnanv1 ➜ /workspaces/ps-ccarf-agentic-architecture_orchestration/module-02-multi-agent/demo-research-team (main) $ 
